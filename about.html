@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Ledgerly Global Tax and Finance Advisory</title>
+    <style>
+        :root {
+            --primary: #0f2c59;
+            --secondary: #d4af37;
+            --light-bg: #f8f9fa;
+            --text-dark: #222222;
+            --text-light: #555555;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f2c59; /* Solid Navy */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: inherit;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(rgba(15, 44, 89, 0.88), rgba(15, 44, 89, 0.88)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: #fff;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            font-size: 1.15rem;
+            max-width: 750px;
+            margin: 0 auto;
+            color: #d0dbe7;
+        }
+
+        /* Content Sections */
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Founder Section */
+        .founder-section {
+            border-bottom: 1px solid var(--border-color);
+            padding: 4rem 2rem;
+        }
+
+        .founder-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .founder-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .founder-profile {
+            background: #fff;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: sticky;
+            top: 100px;
+        }
+
+        .founder-meta {
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .founder-meta h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .founder-role {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .founder-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .founder-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .founder-content h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .founder-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .founder-content p.lead {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .founder-details {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        .founder-box {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 1.6rem;
+        }
+
+        .founder-box h4 {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .check-list {
+            list-style: none;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 1.6rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.92rem;
+            color: var(--text-light);
+        }
+
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .check-list li strong {
+            color: var(--text-dark);
+        }
+
+        /* Values Grid */
+        .values-section {
+            background-color: var(--light-bg);
+            padding: 4rem 2rem;
+        }
+
+        .values-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .value-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .value-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #081a35;
+            color: #888;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .founder-grid, .founder-details {
+                grid-template-columns: 1fr;
+            }
+
+            .founder-profile {
+                position: static;
+                max-width: 360px;
+                width: 100%;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-grid, .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Ledgerly Global Tax and Finance Advisory</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="business-tax.html">Business Tax</a></li>
+                    <li><a href="cross-border.html">Cross-Border</a></li>
+                    <li><a href="payroll.html">Payroll Services</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <h1>About Ledgerly Global Tax and Finance Advisory</h1>
+        <p>Your trusted partner in cross-border tax compliance, accounting, and financial structuring across the UK, Australia, and Sri Lanka.</p>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="founder-section" id="founder" aria-labelledby="founder-heading">
+        <div class="founder-container">
+            <div class="founder-grid">
+
+                <!-- Left: Profile card -->
+                <aside class="founder-profile">
+                    <div class="founder-meta">
+                        <h3>Prasan De Silva</h3>
+                        <span class="founder-role">Partner</span>
+                        <div class="founder-badges">
+                            <span class="founder-badge">FCMA</span>
+                            <span class="founder-badge">MSc</span>
+                            <span class="founder-badge">20+ Years</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right: Bio & details -->
+                <div class="founder-content">
+                    <span class="founder-label">Meet the Founder</span>
+                    <h2 id="founder-heading">Experience You Can Rely On</h2>
+
+                    <p class="lead">Prasan De Silva is a Partner at Ledgerly Global Tax and Finance Advisory, with more than 20 years of experience in the UK finance and tax industry across small, medium and large multinational firms.</p>
+                    <p>He specialises in advising directors and private clients on their tax affairs, and has worked with a wide range of directors, entrepreneurs, owner-managers, non-domiciled individuals and trustees.</p>
+                    <p>Prasan enjoys working closely with his clients and, where appropriate, their other advisers, helping them structure their tax and financial affairs to meet their personal objectives.</p>
+
+                    <div class="founder-details">
+                        <div class="founder-box">
+                            <h4>Qualifications</h4>
+                            <ul class="check-list">
+                                <li><strong>Fellow Member</strong> of the Chartered Institute of Management Accountants (FCMA)</li>
+                                <li><strong>MSc Business Intelligence &amp; Analytics</strong>, University of Westminster, UK</li>
+                            </ul>
+                        </div>
+
+                        <div class="founder-box">
+                            <h4>Areas of Expertise</h4>
+                            <ul class="check-list">
+                                <li>UK income tax &amp; capital tax advice, including non-UK individuals</li>
+                                <li>Estate planning &amp; UK inheritance tax</li>
+                                <li>Trust &amp; estate taxation</li>
+                                <li>Property taxation</li>
+                                <li>Private client aspects of selling a family business</li>
+                                <li>UK Corporation Tax &amp; VAT</li>
+                                <li>Cross-border mobility taxation</li>
+                                <li>Preparation of UK tax returns</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Main About Content -->
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Cross-Border Expertise You Can Count On</h2>
+                <p>At Ledgerly Global Tax and Finance Advisory (LGTFA Ltd), we specialize in navigating the complexities of international taxation and accounting. Whether you are an expanding UK enterprise, a cross-border investor, or a non-domiciled individual, our team brings multi-jurisdictional clarity to your financial strategy.</p>
+                <p>We bridge the gap between tax authorities across the UK (HMRC), Australia (ATO), and Sri Lanka (IRD), ensuring full statutory compliance while optimizing your global tax liabilities through double taxation relief and tailored advisory.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=800&q=80" alt="Financial Planning and Advisory">
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Values Section -->
+    <section class="values-section">
+        <div class="values-container">
+            <h2 style="text-align: center; color: var(--primary);">Why Work With Us</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <h3>Multi-Jurisdictional Focus</h3>
+                    <p>We understand the nuanced tax treaties, residency rules, and reporting requirements across the UK, Australia, and Sri Lanka.</p>
+                </div>
+                <div class="value-card">
+                    <h3>Transparent Fixed Fees</h3>
+                    <p>No unexpected bills. We offer fixed pricing structures across our bookkeeping, corporate tax, payroll, and advisory services.</p>
+                </div>
+                <div class="value-card">
+                    <h3>Client-Centric Strategy</h3>
+                    <p>Every business and personal tax portfolio is unique. We build long-term relationships through tailored advisory and proactive support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 LGTFA Ltd - Tax Experts. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
