@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta -->
+  <title>Cross-Border Tax Advice | UK, Australia & Sri Lanka | Ledgerly Global</title>
+  <meta name="description" content="LGTFA Ltd provides specialist cross-border tax advice across the UK, Australia, and Sri Lanka — covering DTAs, residency, foreign income, and estate planning." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Cross-Border Tax Advice | Ledgerly Global" />
+  <meta property="og:description" content="Specialist cross-border tax advisory across UK, Australia & Sri Lanka." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.ledgerlyglobal.com/cross-border.html" />
+
+  <link rel="canonical" href="https://www.ledgerlyglobal.com/cross-border.html" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       DESIGN TOKENS — matches homepage exactly
+    ============================================= */
+    :root {
+      --primary:        #0f2c59;
+      --primary-dark:   #081a35;
+      --secondary:      #d4af37;
+      --secondary-dark: #b89528;
+      --light-bg:       #f4f6f9;
+      --text-dark:      #1a1a2e;
+      --text-light:     #555e6d;
+      --white:          #ffffff;
+      --radius:         8px;
+      --shadow-sm:      0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md:      0 6px 20px rgba(0,0,0,0.10);
+      --transition:     0.3s ease;
+      --max-width:      1200px;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.7;
+      background-color: var(--white);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--secondary);
+      outline-offset: 3px;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* =============================================
+       SKIP LINK
+    ============================================= */
+    .skip-link {
+      position: absolute;
+      top: -50px;
+      left: 1rem;
+      background: var(--secondary);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      z-index: 9999;
+      transition: top var(--transition);
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* =============================================
+       TRUST BAR
+    ============================================= */
+    .trust-bar {
+      background-color: var(--primary-dark);
+      color: #a8b8cc;
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 0.45rem 1rem;
+      letter-spacing: 0.4px;
+    }
+    .trust-bar strong { color: var(--secondary); }
+
+    /* =============================================
+       HEADER & NAV
+    ============================================= */
+    header {
+      background-color: var(--white);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .logo .logo-accent {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.9rem;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color var(--transition);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background-color: var(--secondary);
+      transition: width var(--transition);
+    }
+    nav a:hover { color: var(--primary); }
+    nav a:hover::after { width: 100%; }
+
+    /* Active page indicator */
+    nav a.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    nav a.active::after { width: 100%; }
+
+    .nav-cta {
+      background-color: var(--secondary);
+      color: var(--white) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: var(--radius);
+      font-weight: 600 !important;
+      transition: background var(--transition) !important;
+    }
+    .nav-cta:hover { background-color: var(--secondary-dark) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* =============================================
+       PAGE HERO (Inner Page Style)
+    ============================================= */
+    .page-hero {
+      background:
+        linear-gradient(rgba(10, 30, 65, 0.87), rgba(10, 30, 65, 0.87)),
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80')
+        center / cover no-repeat;
+      color: var(--white);
+      padding: 5.5rem 2rem;
+      text-align: center;
+    }
+
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1rem;
+      letter-spacing: 0.3px;
+    }
+    .breadcrumb a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .breadcrumb a:hover { color: var(--secondary); }
+    .breadcrumb span { color: var(--secondary); }
+
+    .page-hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .page-hero p {
+      font-size: 1.05rem;
+      color: #c5d5e8;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* =============================================
+       SHARED LAYOUT
+    ============================================= */
+    .section { padding: 5rem 2rem; }
+    .section-light { background-color: var(--light-bg); }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* Two-column content + sidebar layout */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    /* =============================================
+       INTRO BLOCK
+    ============================================= */
+    .section-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    .content-main h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+    }
+
+    .content-main .lead {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--secondary);
+      padding-left: 1.1rem;
+    }
+
+    .content-main p {
+      font-size: 0.97rem;
+      color: var(--text-light);
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    /* =============================================
+       SERVICE DETAIL CARDS (replaces plain <ul>)
+    ============================================= */
+    .service-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 2.5rem 0;
+    }
+
+    .service-detail-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--secondary);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .service-detail-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-detail-card h3 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .service-detail-card p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* =============================================
+       SIDEBAR
+    ============================================= */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Consult CTA Card */
+    .sidebar-cta {
+      background: var(--primary);
+      border-radius: var(--radius);
+      padding: 2rem;
+      color: var(--white);
+      text-align: center;
+    }
+    .sidebar-cta h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+    .sidebar-cta p {
+      font-size: 0.87rem;
+      color: #8faac5;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background var(--transition), transform 0.15s ease, box-shadow var(--transition);
+      text-align: center;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    }
+    .btn-primary {
+      background-color: var(--secondary);
+      color: var(--white);
+    }
+    .btn-primary:hover { background-color: var(--secondary-dark); }
+    .btn-block { display: block; width: 100%; }
+
+    /* Related Services Card */
+    .sidebar-links {
+      background: var(--light-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .sidebar-links h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+    .sidebar-links ul {
+      list-style: none;
+    }
+    .sidebar-links ul li {
+      border-bottom: 1px solid #e5e8ed;
+      padding: 0.6rem 0;
+    }
+    .sidebar-links ul li:last-child { border-bottom: none; }
+    .sidebar-links ul li a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color var(--transition);
+    }
+    .sidebar-links ul li a:hover { color: var(--secondary); }
+    .sidebar-links ul li a::before {
+      content: '→';
+      color: var(--secondary);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Contact info card */
+    .sidebar-contact {
+      background: var(--white);
+      border: 1px solid #e5e8ed;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .sidebar-contact h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.87rem;
+      color: var(--text-light);
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-item strong {
+      display: block;
+      color: var(--text-dark);
+      font-size: 0.82rem;
+      margin-bottom: 1px;
+    }
+
+    /* =============================================
+       PROCESS / HOW IT WORKS STRIP
+    ============================================= */
+    .process-section {
+      background-color: var(--primary);
+      padding: 4.5rem 2rem;
+    }
+
+    .process-section .section-label { color: rgba(212,175,55,0.7); }
+
+    .process-section h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Connecting line */
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(12.5% + 1rem);
+      right: calc(12.5% + 1rem);
+      height: 2px;
+      background: rgba(212,175,55,0.25);
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      font-size: 0.83rem;
+      color: #7a99b8;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer { background-color: var(--primary-dark); }
+
+    .footer-top {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3.5rem 2rem 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .footer-brand .logo { display: inline-block; margin-bottom: 1rem; }
+    .footer-brand p {
+      color: #6b7f96;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 1.1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      color: #6b7f96;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      padding: 1.4rem 2rem;
+      color: #4a5a6a;
+      font-size: 0.82rem;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .content-layout { grid-template-columns: 1fr; }
+      .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .process-steps::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      nav {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--white);
+        box-shadow: var(--shadow-md);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition);
+      }
+      nav.open { max-height: 500px; }
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem 2rem;
+      }
+      nav ul li {
+        border-bottom: 1px solid #f0f0f0;
+        padding: 0.7rem 0;
+        width: 100%;
+      }
+      nav ul li:last-child { border-bottom: none; }
+      .service-cards { grid-template-columns: 1fr; }
+      .sidebar { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 576px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar" role="banner">
+    <strong>Specialist Tax Advisors</strong> &nbsp;|&nbsp; UK &middot; Australia &middot; Sri Lanka
+    &nbsp;|&nbsp; HMRC Registered &nbsp;&middot;&nbsp; IRD Compliant &nbsp;&middot;&nbsp; ATO Recognised
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" aria-label="Ledgerly Global - Home">
+        Ledgerly Global
+        <span class="logo-accent">Tax &amp; Finance Advisory</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu"
+              aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="business-tax.html">Business &amp; Finance</a></li>
+          <li><a href="sl-tax.html">Sri Lanka Tax</a></li>
+          <li><a href="uk-sl-advice.html">UK Tax Advice</a></li>
+          <li><a href="Payroll.html">Payroll</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#contact" class="nav-cta">Consult Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-label="Page hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> &nbsp;/&nbsp;
+        <a href="index.html#services">Services</a> &nbsp;/&nbsp;
+        <span>Cross-Border Tax Advice</span>
+      </nav>
+      <span class="page-hero-eyebrow">International Tax Advisory</span>
+      <h1>UK, Australia &amp; Sri Lanka<br>Cross-Border Tax Advice</h1>
+      <p>Structured international planning to eliminate double taxation, ensure compliance, and protect your assets across three jurisdictions.</p>
+    </section>
+
+    <!-- Main Content + Sidebar -->
+    <section class="section" aria-labelledby="content-heading">
+      <div class="container">
+        <div class="content-layout">
+
+          <!-- ── Main Content Column ── -->
+          <article class="content-main">
+            <span class="section-label">Our Expertise</span>
+            <h2 id="content-heading">Managing Wealth and Compliance Across Borders</h2>
+
+            <p class="lead">
+              Managing wealth or commercial assets across multiple jurisdictions requires structured planning to prevent double taxation and ensure full statutory compliance with HMRC, the ATO, and Sri Lanka's Inland Revenue Department.
+            </p>
+
+            <p>
+              LGTFA Ltd provides cross-border tax advice to individuals, businesses, trusts, and estates operating across the United Kingdom, Australia, and Sri Lanka. Whether you're relocating internationally, managing offshore investments, or running a multi-jurisdiction business, our advisors provide clear, actionable guidance at every step.
+            </p>
+
+            <p>
+              Our team has deep expertise in the tax treaties that govern each jurisdiction pair — allowing us to structure affairs in a way that is both compliant and tax-efficient, avoiding the costly pitfalls of dual taxation.
+            </p>
+
+            <!-- Service Detail Cards -->
+            <h2 style="font-size:1.3rem; font-weight:800; color:var(--primary); margin: 2.5rem 0 1.2rem; letter-spacing:-0.2px;">
+              What We Cover
+            </h2>
+
+            <div class="service-cards">
+
+              <div class="service-detail-card">
+                <div class="card-icon" aria-hidden="true">📄</div>
+                <h3>Double Taxation Agreements (DTAs)</h3>
+                <p>Relief claims and cross-border structuring under the UK–Australia, UK–Sri Lanka, and Australia–Sri Lanka tax treaties.</p>
+              </div>
+
+              <div class="service-detail-card">
+                <div class="card-icon" aria-hidden="true">🌍</div>
+                <h3>Residency &amp; Expat Planning</h3>
+                <p>Guidance on dual tax residency, statutory residence tests, and the tax implications of emigration or international relocation.</p>
+              </div>
+
+              <div class="service-detail-card">
+                <div class="card-icon" aria-hidden="true">📈</div>
+                <h3>Foreign Income &amp; Capital Gains</h3>
+                <p>Mitigating capital gains exposure on global assets, overseas property, and offshore investment portfolios.</p>
+              </div>
+
+              <div class="service-detail-card">
+                <div class="card-icon" aria-hidden="true">🏛️</div>
+                <h3>Cross-Border Estate &amp; Trust Advisory</h3>
+                <p>Managing foreign asset transfers, multi-country inheritance tax obligations, and international family trust structures.</p>
+              </div>
+
+              <div class="service-detail-card">
+                <div class="card-icon" aria-hidden="true">🏢</div>
+                <h3>International Business Structuring</h3>
+                <p>Advising on holding company structures, permanent establishment risks, and transfer pricing across UK, AUS, and Sri Lanka.</p>
+              </div>
+
+              <div class="service-detail-card">
+                <div class="card-icon" aria-hidden="true">✅</div>
+                <h3>Multi-Jurisdiction Compliance</h3>
+                <p>Coordinated filing and disclosure obligations with HMRC, the ATO, and IRD — avoiding penalties and late filing charges.</p>
+              </div>
+
+            </div>
+
+            <!-- Who This Is For -->
+            <h2 style="font-size:1.3rem; font-weight:800; color:var(--primary); margin: 2rem 0 1rem; letter-spacing:-0.2px;">
+              Who This Service Is For
+            </h2>
+            <p>This service is designed for:</p>
+            <ul style="margin: 1rem 0 1rem 1.5rem; color: var(--text-light); font-size:0.95rem; line-height:2;">
+              <li>UK nationals living or working in Australia or Sri Lanka</li>
+              <li>Sri Lankan expats with income or assets in the UK or Australia</li>
+              <li>Businesses operating across more than one of these three jurisdictions</li>
+              <li>Trustees and executors administering multi-country estates</li>
+              <li>High-net-worth individuals with global investment portfolios</li>
+            </ul>
+
+          </article>
+
+          <!-- ── Sidebar ── -->
+          <aside class="sidebar" aria-label="Consultation and related services">
+
+            <!-- CTA Card -->
+            <div class="sidebar-cta">
+              <h3>Book a Cross-Border Consultation</h3>
+              <p>Speak with a specialist advisor about your international tax position — we'll map your obligations clearly.</p>
+              <a href="index.html#contact" class="btn btn-primary btn-block">Schedule a Consultation</a>
+            </div>
+
+            <!-- Related Services -->
+            <div class="sidebar-links">
+              <h4>Related Services</h4>
+              <ul>
+                <li><a href="business-tax.html">Business Tax &amp; Accounting</a></li>
+                <li><a href="uk-sl-advice.html">UK &amp; Sri Lanka Tax Advice</a></li>
+                <li><a href="tax-returns.html">Multi-Jurisdiction Tax Returns</a></li>
+                <li><a href="Payroll.html">Payroll Services</a></li>
+                <li><a href="sl-tax.html">Sri Lanka Tax Compliance</a></li>
+              </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="sidebar-contact">
+              <h4>Get in Touch</h4>
+              <div class="contact-item">
+                <span aria-hidden="true">📧</span>
+                <div>
+                  <strong>Email</strong>
+                  <a href="mailto:info@ledgerlyglobal.com"
+                     style="color:var(--text-light); text-decoration:none;">
+                    info@ledgerlyglobal.com
+                  </a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span aria-hidden="true">📍</span>
+                <div>
+                  <strong>Offices</strong>
+                  London, UK &middot; Colombo, Sri Lanka
+                </div>
+              </div>
+              <div class="contact-item">
+                <span aria-hidden="true">⏱️</span>
+                <div>
+                  <strong>Response Time</strong>
+                  Within 1 business day
+                </div>
+              </div>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Process Strip -->
+    <section class="process-section" aria-labelledby="process-heading">
+      <span class="section-label" style="text-align:center; display:block;">
+        Our Process
+      </span>
+      <h2 id="process-heading">How a Cross-Border Engagement Works</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number" aria-hidden="true">1</div>
+          <h3>Initial Consultation</h3>
+          <p>We review your jurisdictions, residency status, and key assets in a focused discovery session.</p>
+        </div>
+        <div class="step">
+          <div class="step-number" aria-hidden="true">2</div>
+          <h3>Tax Position Map</h3>
+          <p>We document your full cross-border tax exposure and identify treaty relief opportunities.</p>
+        </div>
+        <div class="step">
+          <div class="step-number" aria-hidden="true">3</div>
+          <h3>Strategy &amp; Structuring</h3>
+          <p>We deliver a clear, written advisory plan covering structuring recommendations and compliance steps.</p>
+        </div>
+        <div class="step">
+          <div class="step-number" aria-hidden="true">4</div>
+          <h3>Ongoing Support</h3>
+          <p>We handle multi-jurisdiction filings and remain your advisor as your situation evolves.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="Ledgerly Global - Home">
+          Ledgerly Global
+          <span class="logo-accent">Tax &amp; Finance Advisory</span>
+        </a>
+        <p>Cross-border tax clarity for individuals, businesses, and expats — across the UK, Australia, and Sri Lanka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="business-tax.html">Business Tax</a></li>
+          <li><a href="cross-border.html">Cross-Border Advice</a></li>
+          <li><a href="uk-sl-advice.html">UK &amp; Sri Lanka Tax</a></li>
+          <li><a href="tax-returns.html">Tax Returns</a></li>
+          <li><a href="Payroll.html">Payroll Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Compliance</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 LGTFA Ltd. All Rights Reserved. &nbsp;|&nbsp;
+      Registered in England &amp; Wales &nbsp;|&nbsp;
+      <a href="mailto:info@ledgerlyglobal.com" style="color:#4a5a6a;">
+        info@ledgerlyglobal.com
+      </a>
+    </div>
+  </footer>
+
+  <!-- Hamburger Script -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mainNav   = document.getElementById('main-nav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+  <script src="//code.tidio.co/pkichkzzd2dqltj3ydbojvv5nbvk9nml.js" async></script>
+
+</body>
+</html>
